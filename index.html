@@ -3,125 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PHY 0533 1203D · Mechanics, Waves, Heat, Thermodynamics &amp; Radiation</title>
-  <link rel="stylesheet" href="vendor/fonts/fonts.css">
-  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <title>PHY 0533 1203D — Mechanics, Waves, Heat &amp; Thermodynamics</title>
+
+  <!-- Academic Serif & Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#book">Skip to the text</a>
 
-  <header class="toolbar">
-    <button type="button" id="btn-toc" aria-controls="sidebar" aria-expanded="true">Contents</button>
-    <span class="running-head">PHY 0533 1203D</span>
-    <input type="search" id="search" placeholder="Search the book…  ( / )" aria-label="Search the book" autocomplete="off">
-    <div class="tools">
-      <button type="button" id="btn-revision" aria-pressed="false">Revision mode</button>
-      <button type="button" id="btn-expand">Expand all</button>
-      <button type="button" id="btn-collapse">Collapse all</button>
-      <label class="theme-pick">Paper
-        <select id="theme">
-          <option value="ivory">Crisp ivory</option>
-          <option value="sepia">Warm sepia</option>
-          <option value="dark">Dark slate</option>
-        </select>
-      </label>
-      <button type="button" id="btn-print">Print</button>
+  <!-- Top Academic Book Toolbar -->
+  <header class="topbar" role="banner">
+    <button id="menuBtn" class="tool-btn mobile-only" type="button" aria-expanded="false" aria-controls="sidebar">
+      ☰ Contents
+    </button>
+    <div class="brand-strip">
+      <span class="course-pill">PHY 0533 1203D</span>
+      <span class="book-running-title">Mechanics, Waves, Thermodynamics &amp; Radiation</span>
+    </div>
+
+    <div class="toolbar-actions" role="toolbar" aria-label="Book reading controls">
+      <div class="theme-group" role="group" aria-label="Paper color theme">
+        <button type="button" class="tool-btn theme-btn active" data-set-theme="ivory" title="Crisp Ivory Paper">Ivory</button>
+        <button type="button" class="tool-btn theme-btn" data-set-theme="sepia" title="Warm Sepia Book">Sepia</button>
+        <button type="button" class="tool-btn theme-btn" data-set-theme="dark" title="Dark Slate">Dark</button>
+      </div>
+      <button id="expandAllBtn" class="tool-btn" type="button" aria-pressed="false" title="Expand or collapse all derivations, solutions, and problem answers">
+        Expand All
+      </button>
+      <button id="revBtn" class="tool-btn" type="button" aria-pressed="false" title="Condense book to Core Blueprints, Theorems, and Formula Sheets">
+        Revision Mode
+      </button>
+      <button id="printBtn" class="tool-btn" type="button" title="Print or Save as PDF">
+        Print
+      </button>
     </div>
   </header>
 
-  <nav class="sidebar" id="sidebar" aria-label="Table of contents">
-    <div class="progress">
-      <div class="progress-label"><span>Course progress</span><output id="progress-text">0%</output></div>
-      <progress id="progress-bar" max="100" value="0" aria-label="Course completion"></progress>
+  <!-- Fixed Table of Contents & Progress Sidebar -->
+  <aside id="sidebar" aria-label="Table of Contents">
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Search laws, derivations, terms…" aria-label="Search textbook">
+      <button id="clearSearchBtn" type="button" aria-label="Clear search" hidden>×</button>
+      <div id="searchStats" class="search-stats" aria-live="polite"></div>
     </div>
-    <div id="search-results" hidden aria-live="polite"></div>
-    <h2 class="toc-head">Contents</h2>
-    <ol class="toc" id="toc">
-      <li class="toc-ch" data-ch="ch0">
-        <a class="toc-title" href="#ch0">Front Matter &amp; Appendices</a>
-        <ol>
-          <li><a href="#sec-0-0" data-sec="sec-0-0">Preface &amp; Reference Matrix</a></li>
-          <li><a href="#sec-0-1" data-sec="sec-0-1" data-track>0.1 Units, Dimensions &amp; Significant Figures</a></li>
-          <li><a href="#sec-0-2" data-sec="sec-0-2" data-track>0.2 Vector Algebra &amp; Calculus Primer</a></li>
-        </ol>
-      </li>
-      <li class="toc-ch" data-ch="ch1">
-        <a class="toc-title" href="#ch1"><span class="unit">Unit I</span>1 · Mechanics &amp; Gravitation</a>
-        <ol>
-          <li><a href="#sec-1-1" data-sec="sec-1-1" data-track>1.1 Motion in One &amp; Two Dimensions</a></li>
-          <li><a href="#sec-1-2" data-sec="sec-1-2" data-track>1.2 Projectile Motion</a></li>
-          <li><a href="#sec-1-3" data-sec="sec-1-3" data-track>1.3 Newton's Laws of Motion</a></li>
-          <li><a href="#sec-1-4" data-sec="sec-1-4" data-track>1.4 Work, Energy, Momentum &amp; Collisions</a></li>
-          <li><a href="#sec-1-5" data-sec="sec-1-5" data-track>1.5 Central Forces &amp; Gravitation</a></li>
-          <li><a href="#sec-1-6" data-sec="sec-1-6" data-track>1.6 Kepler's Laws</a></li>
-        </ol>
-      </li>
-      <li class="toc-ch" data-ch="ch2">
-        <a class="toc-title" href="#ch2"><span class="unit">Unit II</span>2 · Waves &amp; Vibrations</a>
-        <ol>
-          <li><a href="#sec-2-1" data-sec="sec-2-1" data-track>2.1 Simple Harmonic Motion</a></li>
-          <li><a href="#sec-2-2" data-sec="sec-2-2" data-track>2.2 Damped Vibrations</a></li>
-          <li><a href="#sec-2-3" data-sec="sec-2-3" data-track>2.3 Forced Vibrations &amp; Resonance</a></li>
-          <li><a href="#sec-2-4" data-sec="sec-2-4" data-track>2.4 Waves in Elastic Media</a></li>
-          <li><a href="#sec-2-5" data-sec="sec-2-5" data-track>2.5 Superposition, Beats &amp; Doppler</a></li>
-          <li><a href="#sec-2-6" data-sec="sec-2-6" data-track>2.6 Fourier's Theorem</a></li>
-        </ol>
-      </li>
-      <li class="toc-ch" data-ch="ch3">
-        <a class="toc-title" href="#ch3"><span class="unit">Unit III</span>3 · Heat &amp; Thermodynamics</a>
-        <ol>
-          <li><a href="#sec-3-1" data-sec="sec-3-1" data-track>3.1 Thermometry, Expansion &amp; Calorimetry</a></li>
-          <li><a href="#sec-3-2" data-sec="sec-3-2" data-track>3.2 Kinetic Theory of Gases</a></li>
-          <li><a href="#sec-3-3" data-sec="sec-3-3" data-track>3.3 Zeroth &amp; First Laws</a></li>
-          <li><a href="#sec-3-4" data-sec="sec-3-4" data-track>3.4 Second Law &amp; Carnot Cycle</a></li>
-          <li><a href="#sec-3-5" data-sec="sec-3-5" data-track>3.5 Entropy &amp; T–S Diagrams</a></li>
-        </ol>
-      </li>
-      <li class="toc-ch" data-ch="ch4">
-        <a class="toc-title" href="#ch4"><span class="unit">Unit IV</span>4 · Thermal Radiation &amp; Reference</a>
-        <ol>
-          <li><a href="#sec-4-1" data-sec="sec-4-1" data-track>4.1 Blackbody Radiation &amp; Kirchhoff</a></li>
-          <li><a href="#sec-4-2" data-sec="sec-4-2" data-track>4.2 Stefan–Boltzmann &amp; Wien</a></li>
-          <li><a href="#sec-4-3" data-sec="sec-4-3" data-track>4.3 Rayleigh–Jeans Law</a></li>
-          <li><a href="#sec-4-4" data-sec="sec-4-4" data-track>4.4 Planck's Radiation Law</a></li>
-          <li><a href="#sec-4-5" data-sec="sec-4-5" data-track>4.5 Formula Sheet &amp; Glossary</a></li>
-        </ol>
-      </li>
-    </ol>
-  </nav>
 
-  <main id="book">
-    <section class="title-page" id="title-page">
-      <p class="course-code">PHY 0533 1203D</p>
-      <h1>Mechanics, Waves, Heat &amp; Thermodynamics, and Radiation</h1>
-      <p class="subtitle">A calculus-based undergraduate physics textbook</p>
-      <hr>
-      <p class="credits">3.0 Credits</p>
-      <table class="text-map">
-        <caption>Primary textbook mapping</caption>
-        <tr><th>Unit I · Mechanics</th><td>Resnick, Halliday &amp; Krane, <i>Physics</i>, 5th ed.</td></tr>
-        <tr><th>Unit II · Waves</th><td>S. P. Puri; Resnick &amp; Halliday</td></tr>
-        <tr><th>Unit III · Heat</th><td>Saha &amp; Srivastava; Resnick &amp; Halliday</td></tr>
-        <tr><th>Unit IV · Radiation</th><td>Saha &amp; Srivastava; Resnick &amp; Halliday</td></tr>
-      </table>
-      <p class="colophon">Set in Crimson Pro, with mathematics typeset by KaTeX 0.16.11. Works offline.</p>
+    <!-- Course Completion Tracker -->
+    <div class="progress-panel" aria-label="Study progress">
+      <div class="progress-header">
+        <span>Course Progress</span>
+        <strong id="progressText">0 / 24 (0%)</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <nav class="toc-nav" id="tocNav">
+      <div class="toc-group">Front Matter &amp; Appendices</div>
+      <a href="#ch0" class="toc-ch" data-target="ch0"><b>FM</b><span>Preface &amp; Appendices</span></a>
+      <div class="toc-subs">
+        <a href="#s0-0" data-target="s0-0"><b>0.0</b><span>Syllabus &amp; Textbook Map</span></a>
+        <a href="#s0-1" data-target="s0-1"><b>0.1</b><span>Units, Dimensions &amp; Errors</span></a>
+        <a href="#s0-2" data-target="s0-2"><b>0.2</b><span>Vectors &amp; Calculus Primer</span></a>
+      </div>
+
+      <div class="toc-group">Unit I · Mechanics</div>
+      <a href="#ch1" class="toc-ch" data-target="ch1"><b>CH 1</b><span>Mechanics &amp; Gravitation</span></a>
+      <div class="toc-subs">
+        <a href="#s1-1" data-target="s1-1"><b>1.1</b><span>Motion in 1D &amp; 2D</span></a>
+        <a href="#s1-2" data-target="s1-2"><b>1.2</b><span>Projectile Motion</span></a>
+        <a href="#s1-3" data-target="s1-3"><b>1.3</b><span>Newton's Laws of Motion</span></a>
+        <a href="#s1-4" data-target="s1-4"><b>1.4</b><span>Work, Energy &amp; Collisions</span></a>
+        <a href="#s1-5" data-target="s1-5"><b>1.5</b><span>Central Forces &amp; Gravitation</span></a>
+        <a href="#s1-6" data-target="s1-6"><b>1.6</b><span>Kepler's Laws of Orbits</span></a>
+      </div>
+
+      <div class="toc-group">Unit II · Waves</div>
+      <a href="#ch2" class="toc-ch" data-target="ch2"><b>CH 2</b><span>Waves &amp; Vibrations</span></a>
+      <div class="toc-subs">
+        <a href="#s2-1" data-target="s2-1"><b>2.1</b><span>Simple Harmonic Motion</span></a>
+        <a href="#s2-2" data-target="s2-2"><b>2.2</b><span>Damped Harmonic Vibrations</span></a>
+        <a href="#s2-3" data-target="s2-3"><b>2.3</b><span>Forced Vibrations &amp; Resonance</span></a>
+        <a href="#s2-4" data-target="s2-4"><b>2.4</b><span>Waves in Elastic Media</span></a>
+        <a href="#s2-5" data-target="s2-5"><b>2.5</b><span>Standing Waves, Beats &amp; Doppler</span></a>
+        <a href="#s2-6" data-target="s2-6"><b>2.6</b><span>Fourier's Theorem &amp; Apps</span></a>
+      </div>
+
+      <div class="toc-group">Unit III · Thermodynamics</div>
+      <a href="#ch3" class="toc-ch" data-target="ch3"><b>CH 3</b><span>Heat &amp; Thermodynamics</span></a>
+      <div class="toc-subs">
+        <a href="#s3-1" data-target="s3-1"><b>3.1</b><span>Thermometry, Expansion &amp; Heat</span></a>
+        <a href="#s3-2" data-target="s3-2"><b>3.2</b><span>Kinetic Theory of Gases</span></a>
+        <a href="#s3-3" data-target="s3-3"><b>3.3</b><span>Zeroth &amp; First Laws</span></a>
+        <a href="#s3-4" data-target="s3-4"><b>3.4</b><span>Second Law &amp; Carnot Cycle</span></a>
+        <a href="#s3-5" data-target="s3-5"><b>3.5</b><span>Entropy &amp; T–S Diagrams</span></a>
+      </div>
+
+      <div class="toc-group">Unit IV · Radiation &amp; Reference</div>
+      <a href="#ch4" class="toc-ch" data-target="ch4"><b>CH 4</b><span>Thermal Radiation &amp; Reference</span></a>
+      <div class="toc-subs">
+        <a href="#s4-1" data-target="s4-1"><b>4.1</b><span>Blackbody &amp; Kirchhoff's Law</span></a>
+        <a href="#s4-2" data-target="s4-2"><b>4.2</b><span>Stefan–Boltzmann &amp; Wien's Law</span></a>
+        <a href="#s4-3" data-target="s4-3"><b>4.3</b><span>Rayleigh–Jeans Catastrophe</span></a>
+        <a href="#s4-4" data-target="s4-4"><b>4.4</b><span>Planck's Quantum Radiation Law</span></a>
+        <a href="#s4-5" data-target="s4-5"><b>4.5</b><span>Formula Sheet &amp; Master Glossary</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Book Viewport -->
+  <main id="book-root">
+    <!-- Academic Title Page & Colophon -->
+    <section class="title-page" aria-label="Textbook Title Page">
+      <div class="tp-kicker">UNDERGRADUATE CALCULUS-BASED PHYSICS · COURSE CODE PHY 0533 1203D</div>
+      <h1 class="tp-title">Principles of Mechanics, Waves, Thermodynamics &amp; Radiation</h1>
+      <p class="tp-subtitle">
+        A Rigorous Lecture &amp; Self-Study Monograph Modeled on <em>Resnick, Halliday &amp; Krane</em>, <em>S. P. Puri</em>, and <em>Saha &amp; Srivastava</em>
+      </p>
+      <div class="tp-rule"></div>
+      <div class="tp-meta-grid">
+        <div><strong>Course Credits:</strong> 3.0 Credit Hours</div>
+        <div><strong>Mathematical Level:</strong> Single &amp; Multivariable Calculus, ODEs</div>
+        <div><strong>Edition:</strong> Interactive Digital Typeset Edition (2026)</div>
+        <div><strong>Format:</strong> Offline-Ready LaTeX Monograph &amp; Simulation Labs</div>
+      </div>
     </section>
 
-    <noscript><p class="notice">This book needs JavaScript to display its chapters.</p></noscript>
-    <div class="chapter" id="ch0" data-ch="ch0"></div>
-    <div class="chapter" id="ch1" data-ch="ch1"></div>
-    <div class="chapter" id="ch2" data-ch="ch2"></div>
-    <div class="chapter" id="ch3" data-ch="ch3"></div>
-    <div class="chapter" id="ch4" data-ch="ch4"></div>
+    <!-- Modular Chapters Inject Here -->
+    <div id="chapters-container"></div>
   </main>
 
-  <button type="button" id="to-top" hidden aria-label="Back to top">↑ Top</button>
+  <!-- Floating Back-to-Top Button -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Return to top">
+    ↑ Top
+  </button>
 
-  <script src="vendor/katex/katex.min.js"></script>
-  <script src="vendor/katex/auto-render.min.js"></script>
-  <script>window.BOOK_CHAPTERS = window.BOOK_CHAPTERS || {};</script>
-  <!-- Chapter files register themselves in window.BOOK_CHAPTERS. A missing file is simply skipped. -->
+  <!-- Global Registry & Chapter Modules (Zero-Server file:// Compatible) -->
+  <script>
+    window.BOOK_CHAPTERS = window.BOOK_CHAPTERS || {};
+  </script>
   <script src="chapters/ch0.js"></script>
   <script src="chapters/ch1.js"></script>
   <script src="chapters/ch2.js"></script>
